@@ -1,4 +1,7 @@
 module.exports = {
+  content: [
+    <%= Spina.config.tailwind_content.map{|path|"'#{path}'"}.join(",\n") %>
+  ],  
   theme: {
     fontFamily: {
       body: ['Metropolis'],
@@ -14,14 +17,9 @@ module.exports = {
       }
     }
   },
-  variants: {
-    boxShadow: ['active'],
-    extend: {
-      backgroundColor: ['even', 'checked']
-    }
-  },
   plugins: [
+    require('@tailwindcss/forms'),
+    require('@tailwindcss/aspect-ratio'),
     require('@tailwindcss/typography'),
-    require('@tailwindcss/forms')
   ]
 }
